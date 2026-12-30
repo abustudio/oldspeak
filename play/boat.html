@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一杯压舱 · OLDSPEAK</title>
+<style>
+:root{--paper:#F6ECD8;--ink:#1F3B33;--red:#D2452E;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;min-height:465px;text-align:center;padding:max(12px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit;touch-action:manipulation}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#close{position:fixed;right:10px;top:max(8px,env(safe-area-inset-top));width:48px;height:48px;display:grid;place-items:center;z-index:2}
+h1{font:700 clamp(30px,5.5vh,46px)/1.25 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.16em;margin:clamp(6px,2vh,26px) 0 6px .16em}
+p{margin:0}
+#intro{font-size:clamp(14px,3.9vw,17px)}
+main{min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+#scene{display:block;height:100%;width:min(100%,620px);max-height:705px;min-height:0;overflow:hidden}
+#slider{cursor:grab;touch-action:none;outline:none}
+#slider:active{cursor:grabbing}
+#slider:focus-visible rect{stroke:var(--red);stroke-dasharray:5 4;stroke-width:1.5}
+footer{min-height:64px;display:grid;align-content:center;justify-items:center;gap:3px;margin-bottom:clamp(0px,2vh,20px)}
+#round{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.11em}
+#status{color:var(--red);font:700 clamp(18px,3vh,24px)/1.6 "Songti SC","STSong",serif;letter-spacing:.07em}
+#replay{background:var(--ink);color:var(--paper);font-size:15px;letter-spacing:.1em;padding:10px 24px;min-height:44px;border-radius:2px}
+@media (max-height:620px){footer{margin:0}h1{margin-top:2px}body{padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+
+#status{font-size:clamp(19px,3vh,24px)}
+#skylight,#return-shop{display:none}
+#finish-actions{display:flex;justify-content:center;gap:10px;align-items:center}
+#finish-actions button{padding:10px 16px;font-size:15px;min-height:46px;letter-spacing:.06em}
+#return-shop{color:var(--ink);border:1.5px solid currentColor;border-radius:2px}
+#replay:not([hidden])+#return-shop{display:block}
+#scene[data-phase="done"] #skylight{display:block}
+#scene[data-phase="done"] #suspension,#scene[data-phase="done"] #ticks{visibility:hidden}
+#scene[data-phase="done"] #still-life{transform:translate(180px,300px) scale(1.8) translate(-90px,-300px)}
+@media(prefers-reduced-motion:no-preference){
+ #scene[data-phase="done"] #skylight{animation:sunrise .55s ease-out}
+ #scene[data-phase="done"] #still-life{animation:closer .48s cubic-bezier(.2,.8,.24,1)}
+ @keyframes sunrise{from{opacity:.15}to{opacity:1}}
+ @keyframes closer{from{transform:none}to{transform:translate(180px,300px) scale(1.8) translate(-90px,-300px)}}
+}
+@media(max-width:320px){#finish-actions button{padding-inline:12px}}
+</style>
+<header>
+<button id="close" aria-label="关闭游戏"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="1.7"/></svg></button>
+<h1>一杯压舱</h1>
+<p id="intro">左右拖动咖啡杯，或点刻度，让木船停平。</p>
+</header>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="0 0 360 383" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke-width="1"/></pattern>
+ <g id="bird">
+  <path d="M-5 -12L-7 -1L-13 0M-7 -1L-3 0M4 -12L5 -1L0 0M5 -1L10 0" stroke="var(--red)" fill="none" stroke-width="2"/>
+  <path d="M-12 -12L-30 -22L-29 -25L-34 -29Q-19 -28 -7 -25Z" fill="var(--ink)"/>
+  <path d="M-20 -21C-14 -24 -5 -23 -3 -31C-2 -43 14 -46 18 -36C20 -31 15 -28 18 -24C27 -10 7 -5 0 -6C-10 -6 -14 -10 -20 -21Z"/>
+  <path d="M-6 -26Q-4 -27 -3 -31C-2 -43 14 -46 18 -36C20 -31 15 -28 18 -24L20 -20Q9 -14 -6 -26Z" fill="var(--ink)"/>
+  <path d="M17 -34L27 -31L17 -29" fill="var(--red)" stroke="var(--red)"/>
+  <circle cx="11" cy="-34.5" r="3.7" stroke="none"/><circle cx="12" cy="-34.5" r="1.95" fill="var(--ink)" stroke="none"/>
+  <path d="M-25 -19Q-5 -31 6 -20Q7 -14 -1 -12Q-10 -11 -25 -19Z" fill="#c1c7b2"/>
+  <path d="M-13 -23L-6 -14M-19 -22L-13 -15" stroke-width="2.7"/>
+  <path d="M5 -25l4 1m3 0l3 -1" stroke="var(--paper)" stroke-width="1"/>
+ </g>
+</defs>
+<g aria-hidden="true">
+
+<g id="skylight" stroke="none" pointer-events="none">
+ <defs>
+  <linearGradient id="daylight" x1="0" y1="0" x2=".32" y2="1">
+   <stop stop-color="#fffef3"/><stop offset=".65" stop-color="#ffdf94" stop-opacity=".58"/>
+   <stop offset="1" stop-color="#f5bb55" stop-opacity=".18"/>
+  </linearGradient>
+  <radialGradient id="honey"><stop stop-color="#ffffef"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="174" cy="202" rx="158" ry="151" fill="url(#honey)"/>
+ <g fill="url(#daylight)">
+  <path d="M28 115L62 106L184 299H114Z"/>
+  <path d="M68 105L102 96L258 299H195Z"/>
+  <path d="M108 95L142 86L337 299H269Z"/>
+ </g>
+ <g transform="matrix(1 -.26 0 1 28 50)">
+  <path d="M0 0H114V65H0Z" fill="#fffdf0"/>
+  <path d="M-6-5H120V70H-6ZM0 0H114V65H0ZM38 0V65M76 0V65M0 32H114"
+   stroke="#986339" fill="none" stroke-width="2.1"/>
+  <path d="M-6 70H120M-10 74H122" stroke-width="1.5" stroke="#b98b58"/>
+ </g>
+ <g fill="#c4743a" opacity=".68">
+  <circle cx="89" cy="155" r="1.3"/><circle cx="132" cy="121" r="1.6"/>
+  <circle cx="144" cy="158" r="1.2"/><circle cx="120" cy="211" r="1"/>
+  <circle cx="239" cy="168" r="1"/><circle cx="255" cy="187" r="1.2"/>
+  <path d="M207 115Q208 123 215 124Q208 125 207 133Q206 125 199 124Q206 123 207 115Z"/>
+ </g>
+</g>
+<g id="suspension"><path d="M180 13V25M176 13h8" stroke-width="2.4"/>
+<circle cx="180" cy="29" r="4"/>
+<g id="rig">
+ <path id="ropes" d="M75 146L180 33L285 146" fill="none" stroke-width="1.25"/>
+ <g id="boat">
+ <path d="M31 137Q181 163 329 137Q302 187 271 189Q179 200 89 189Q57 185 31 137Z" fill="var(--ink)"/>
+ <path d="M31 137Q181 163 329 137L323 144Q179 170 37 144Z" stroke-width="2"/>
+ <path d="M42 151Q179 175 318 151M61 173Q100 182 126 181M234 181Q265 181 299 173M88 186Q175 196 272 186" fill="none" stroke="var(--paper)" stroke-width="1"/>
+ <path d="M47 154Q182 178 313 154" stroke="var(--red)" stroke-width="3" fill="none"/>
+ <path d="M69 141l3 16m0 -16l3 16m0 -16l3 16M291 141l-3 16m0 -16l-3 16m0 -16l-3 16" stroke-width="2.6"/>
+ <path d="M60 159l7 11m-1 -10l6 11m0 -10l6 11m0 -10l6 11m0 -10l6 11M300 159l-7 11m1 -10l-6 11m0 -10l-6 11m0 -10l-6 11m0 -10l-6 11" stroke="var(--paper)" stroke-width=".7"/>
+ <text x="180" y="183" fill="var(--paper)" stroke="none" text-anchor="middle" font-size="12" font-weight="bold" font-family="Georgia,serif" letter-spacing="2">OLDSPEAK</text>
+ <path d="M121 169l1.6 4.3 4.4 1.7-4.4 1.5L121 181l-1.5-4.5-4.5-1.5 4.5-1.7ZM239 169l1.6 4.3 4.4 1.7-4.4 1.5L239 181l-1.5-4.5-4.5-1.5 4.5-1.7Z" stroke="none"/>
+ </g>
+</g>
+<path d="M11 151H26M334 151H349" stroke="var(--red)" stroke-dasharray="1 3"/>
+<path d="M27 148l5 3-5 3ZM333 148l-5 3 5 3Z" fill="var(--red)" stroke="none"/>
+</g><g id="table">
+ <path d="M15 302Q172 300 345 302L337 309H23Z" fill="url(#grain)"/>
+ <path d="M15 302H345" stroke-width="2.5"/>
+ <g id="ticks" stroke-width="1.35">
+  <path d="M60 320v15M90 320v11M120 320v11M150 320v11M180 320v20M210 320v11M240 320v11M270 320v11M300 320v15"/>
+  <path d="M28 327H47M28 327l6 -5M28 327l6 5M332 327H313M332 327l-6 -5M332 327l-6 5" stroke="var(--red)"/>
+ </g>
+</g>
+<g id="still-life"><g id="cupBack">
+ <path d="M24 258C60 244 48 284 22 282L23 275C41 275 47 254 24 265Z" fill-rule="evenodd" stroke-width="2"/>
+ <ellipse cy="255" rx="30" ry="6" stroke-width="2"/>
+ <ellipse cy="257" rx="26" ry="4" fill="var(--red)" stroke="none"/>
+</g>
+<g id="pigeons"><use id="bird1" href="#bird"/><use id="bird2" href="#bird"/><use id="bird3" href="#bird"/></g>
+<g id="cup">
+ <path d="M-40 294Q0 290 40 294L28 300H-28Z" stroke-width="2"/>
+ <path d="M-30 255Q0 265 30 255Q29 284 14 290L13 294H-13L-14 290Q-29 284 -30 255Z" stroke-width="2"/>
+ <path d="M-27 263Q0 270 27 263M-27 267Q0 274 27 267" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+ <path d="M-23 271Q-20 283 -10 288M-18 273Q-16 280 -12 282M-12 290H12" fill="none" stroke-width="1"/>
+ <path d="M-8 279Q-1 271 8 279Q0 286 -8 279Z" stroke="var(--red)"/>
+ <circle cy="279" r="2.7" fill="var(--red)" stroke="none"/>
+ <path id="pointer" d="M-5 344H5L0 336Z" fill="var(--red)" stroke="none"/>
+</g>
+</g>
+</g><g id="slider" role="slider" tabindex="0" aria-label="咖啡杯位置，左右键移动" aria-valuemin="-4" aria-valuemax="4" aria-valuenow="0" aria-describedby="intro status">
+ <rect x="6" y="233" width="348" height="137" rx="5" fill="transparent" stroke="none"/>
+</g>
+</svg>
+</main>
+<footer aria-live="polite" aria-atomic="true">
+<p id="round"></p>
+<p id="status"></p>
+<div id="finish-actions"><button id="replay" hidden>再来一杯</button><button type="button" id="return-shop">回店内看看</button></div>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),slider=$('slider'),scene=$('scene'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const targets=[-2,3,-3],spots=[[95],[-99,-49],[97,48,-2]],birds=spots.map((_,i)=>$('bird'+(i+1)));
+const clamp=(a,lo,hi)=>Math.min(hi,Math.max(lo,a)),mix=(a,b,t)=>a+(b-a)*t;
+let round,cup,angle,v,since,steady,phase,drag,frame,previous,fromPoints=[];
+function wake(){if(frame===null){previous=performance.now();frame=requestAnimationFrame(tick)}}
+function say(text){if($('status').textContent!==text)$('status').textContent=text}
+function move(x){
+ cup=clamp(x,-4,4);
+ if(phase==='play')wake();
+ for(const id of ['cup','cupBack'])$(id).setAttribute('transform','translate('+(180+cup*30)+' 0)');
+ slider.setAttribute('aria-valuenow',cup.toFixed(1));
+ slider.setAttribute('aria-valuetext',cup===0?'正中':(cup<0?'偏左':'偏右')+Math.abs(cup).toFixed(1)+' 格');
+}
+function begin(i,t){
+ round=i;phase='landing';since=t;steady=null;drag=null;
+ scene.dataset.round=i+1;
+ $('round').textContent=['第一只鸽子','第二只鸽子','第三只鸽子'][i]+'　/　共三只';
+ say('鸽子落脚了');
+}
+function reset(){
+ cancelAnimationFrame(frame);frame=undefined;angle=v=0;move(0);fromPoints=[];
+ $('rig').removeAttribute('transform');$('pointer').style.display='';$('replay').hidden=true;
+ $('intro').textContent='左右拖动咖啡杯，或点刻度，让木船停平。';
+ slider.removeAttribute('display');previous=performance.now();begin(0,previous);tick(previous);
+}
+function bird(i,x,y,k,dir){birds[i].setAttribute('transform','translate('+x+' '+y+') scale('+(dir*k)+' '+k+')')}
+function tick(t){
+ const dt=clamp((t-previous)/1000,0,.04),still=motion.matches;previous=t;
+ const elapsed=t-since;
+ if(phase==='sailing'){
+  const f=still?1:clamp(elapsed/710,0,1);
+  fromPoints.forEach(([x,y],i)=>{
+   const p=clamp(f*1.35-i*.17,0,1);
+   bird(i,mix(x,180+cup*30+[-17,16,0][i],p),mix(y,[268,271,254][i],p)-82*Math.sin(Math.PI*p),mix(.84,.58,p),i===0?1:-1)
+  });
+  const s=still?1:clamp((elapsed-650)/970,0,1);
+  $('rig').setAttribute('transform','translate('+(360*s*s)+' '+(-30*s)+') rotate('+(-6*s)+' 180 151)');
+  if(s===1){
+   $('round').textContent='';say('船开了，鸽子全坐进了杯里。');
+   $('intro').textContent='三只鸽子，一杯咖啡。';$('replay').hidden=false;phase='done';
+   if(document.activeElement===slider||document.activeElement===document.body)$('replay').focus({preventScroll:true});
+  }
+ }else{
+  const p=still?1:clamp(elapsed/520,0,1);
+  const delta=cup-targets[round];
+  const goal=clamp(delta*5.7,-14,14)*clamp(p*2-.75,0,1);
+  if(still){angle=goal;v=0}
+  else{v+=((goal-angle)*175-v*21)*dt;angle+=v*dt}
+  const r=angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+  const toWorld=(x,y)=>[180+x*c-y*s,151+x*s+y*c];
+  $('boat').setAttribute('transform','rotate('+angle+' 180 151)');
+  $('ropes').setAttribute('d','M'+toWorld(-106,-4)+'L180 33L'+toWorld(106,-4));
+  const points=[];
+  birds.forEach((b,i)=>{
+   b.style.display=i>round?'none':'';if(i>round)return;
+   const x=spots[round][i],end=toWorld(x,-2-x*x*.00061);
+   const [ax,ay]=fromPoints[i]||[end[0]+(x>0?40:-40),-10];
+   const u=1-(1-p)**2;
+   bird(i,mix(ax,end[0],u),mix(ay,end[1],u)-(i===round?0:76)*Math.sin(p*Math.PI),.84,x>0?-1:1);
+   points.push(end);
+  });
+  if(p===1){
+   phase='play';
+   const level=Math.abs(delta)<.39&&Math.abs(angle)<2.3;
+   say(level?'稳住了…':delta>0?'←　杯子往左移':'杯子往右移　→');
+   if(!level){
+    steady=null;
+    if(Math.abs(angle-goal)<.01&&Math.abs(v)<.1){
+     scene.dataset.phase='play';frame=null;return;
+    }
+   }else if(steady===null)steady=t;
+   if(steady!==null&&t-steady>=450){
+    fromPoints=points;
+    if(round<2)begin(round+1,t);
+    else{phase='sailing';since=t;drag=null;slider.setAttribute('display','none');$('pointer').style.display='none';say('开船了！')}
+   }
+  }
+ }
+ scene.dataset.phase=phase;
+ if(phase!=='done')frame=requestAnimationFrame(tick);
+}
+function xAt(e){return (new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse()).x-180)/30}
+slider.addEventListener('pointerdown',e=>{
+ if(drag||e.button!==0)return;
+ e.preventDefault();slider.focus({preventScroll:true});slider.setPointerCapture(e.pointerId);
+ const x=xAt(e),overCup=new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse()).y<307&&Math.abs(x-cup)<1.5;
+ if(!overCup&&Math.abs(x)>4.4){move(Math.round(cup)+Math.sign(x));return}
+ drag={id:e.pointerId,offset:overCup?x-cup:0};
+ if(!overCup)move(Math.round(x));
+});
+slider.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)move(xAt(e)-drag.offset)});
+function release(e){if(e.pointerId===drag?.id){move(Math.round(cup));drag=null}}
+for(const n of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(n,release);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('close').click();return}
+ if(phase==='sailing'||phase==='done'||e.altKey||e.ctrlKey||e.metaKey)return;
+ const k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+ if(k||e.key==='Home'||e.key==='End'){e.preventDefault();move(k?Math.round(cup)+k:e.key==='Home'?-4:4)}
+});
+$('replay').onclick=()=>{reset();slider.focus({preventScroll:true})};
+$('return-shop').onclick=$('close').onclick=()=>{if(parent!==window)parent.postMessage('close-game','*');else location.href='/oldspeak/'};
+reset();
+</script>
+</html>

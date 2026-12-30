@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://abustudio.github.io/oldspeak/</loc>
   </url>
@@ -14,5 +14,59 @@
   </url>
   <url>
     <loc>https://abustudio.github.io/oldspeak/visit/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/photos/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-wooden-boat-in-the-old-factory.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-eastern-suburb-memory-entrance.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-james-dean-signature-coffee.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-sunlit-espresso-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-brunch-and-coffee.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-steak-and-vegetables.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-cocktail-at-the-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-live-blues-rock-at-oldspeak.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/en/photos/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-wooden-boat-in-the-old-factory.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-eastern-suburb-memory-entrance.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-james-dean-signature-coffee.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-sunlit-espresso-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-brunch-and-coffee.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-steak-and-vegetables.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-cocktail-at-the-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/oldspeak/gallery/chengdu-oldspeak-live-blues-rock-at-oldspeak.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>

@@ -1,1 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://abustudio.github.io/oldspeak/</loc></url><url><loc>https://abustudio.github.io/oldspeak/en/</loc></url></urlset>
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/en/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/zh/about/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/en/about/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/oldspeak/visit/</loc>
+  </url>
+</urlset>
